@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grade 6 Unit 9 Quiz</title>
+<meta name="claude:search" content="A ten-question multiple-choice English quiz on Unit 9, Cities of the World, for grade 6. Students type their name, answer, and see their score with correct answers marked.">
+<style>
+:root{color-scheme:light;--bg:#eef6ff;--card:#fff;--ink:#13233a;--accent:#1769c2;--ok:#d7f3dc;--no:#fde0e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1724;--card:#19263a;--ink:#e8f0fb;--accent:#4f9be8;--ok:#1d4b2b;--no:#5a2525}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1724;--card:#19263a;--ink:#e8f0fb;--accent:#4f9be8;--ok:#1d4b2b;--no:#5a2525}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+h1{color:var(--accent);font-size:1.5rem}
+fieldset{background:var(--card);border:2px solid var(--accent);border-radius:12px;margin:0 0 14px;padding:12px}
+legend{font-weight:700;background:var(--card);padding:0 6px;border-radius:6px}
+label{display:block;padding:6px 8px;border-radius:8px}
+input[type=text]{width:100%;box-sizing:border-box;padding:10px;font:inherit}
+button{width:100%;padding:14px;font:inherit;font-weight:700;border:0;border-radius:10px;background:var(--accent);color:#fff}
+.ok{background:var(--ok)}.no{background:var(--no)}
+#result{font-weight:700;font-size:1.3rem;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<h1>Unit 9: Cities of the World</h1>
+<p><input type="text" id="name" placeholder="Your full name" aria-label="Your full name"></p>
+<div id="quiz"></div>
+<button id="submit">Submit</button>
+<p id="result" role="status"></p>
+</main>
+<script>
+const Q=[
+["Ho Chi Minh City is very ___. There are a lot of people in the streets.",["quiet","crowded","empty","small"],1],
+["Big Ben is a famous ___ in London.",["landmark","river","market","island"],0],
+["You can buy fruit from boats at a ___ market.",["night","flying","floating","street"],2],
+["London is an old city with many ___ buildings.",["rainy","hungry","thirsty","historic"],3],
+["I have a new bike. ___ colour is blue.",["It","Its","It's","His"],1],
+["This is my map. Where is ___?",["you","your","yours","you're"],2],
+["Mai and Lan are in Sydney. ___ photos are beautiful.",["Their","Theirs","They","Them"],0],
+["That postcard isn't his. It's ___.",["my","me","I","mine"],3],
+["___ city!",["How an exciting","What an exciting","What exciting a","What a exciting"],1],
+["A: What is the weather like in Da Nang today? B: ___",["It's a big city.","I like seafood.","It's sunny and warm.","It's near the sea."],2]
+];
+const quiz=document.getElementById('quiz');
+Q.forEach(([q,opts],i)=>{
+  const f=document.createElement('fieldset');
+  f.innerHTML='<legend>Question '+(i+1)+'</legend><p>'+q+'</p>'+opts.map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"> '+'ABCD'[j]+'. '+o+'</label>').join('');
+  quiz.appendChild(f);
+});
+document.getElementById('submit').onclick=function(){
+  const out=document.getElementById('result');
+  const name=document.getElementById('name').value.trim();
+  const picks=Q.map((_,i)=>document.querySelector('input[name=q'+i+']:checked'));
+  if(!name||picks.includes(null)){out.textContent='Please type your name and answer all 10 questions.';return;}
+  let score=0;
+  picks.forEach((p,i)=>{
+    const inputs=document.querySelectorAll('input[name=q'+i+']');
+    inputs.forEach(x=>x.disabled=true);
+    inputs[Q[i][2]].parentNode.className='ok';
+    if(+p.value===Q[i][2])score++;else p.parentNode.className='no';
+  });
+  document.getElementById('name').disabled=true;
+  this.hidden=true;
+  out.textContent=name+': '+score+'/10';
+};
+</script>
+</body>
+</html>
